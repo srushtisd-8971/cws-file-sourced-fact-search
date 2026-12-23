@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find Anything CWS Has – Sourced Fact Search</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f3f5f8;color:#1f2937;padding:22px}
+main{max-width:900px;margin:auto;background:white;padding:26px;border-radius:14px;box-shadow:0 4px 18px #0001}
+h1{margin:0;color:#183b5b}.sub{color:#526174;margin-top:6px}
+.notice{background:#fff4d6;border-left:5px solid #d49b18;padding:13px;margin:18px 0;line-height:1.45}
+.controls{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}input{flex:1;min-width:220px;padding:13px;border:1px solid #b9c4d0;border-radius:8px;font-size:16px}
+button{padding:12px 18px;border:0;border-radius:8px;background:#234d72;color:white;font-weight:bold;cursor:pointer}
+.result{border:1px solid #d5dde6;border-radius:10px;padding:16px;margin-top:14px}.muted{color:#64748b}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#fff0d7;color:#8a4b00;font-size:12px;font-weight:bold}
+.answer{font-size:17px;line-height:1.5}.small{font-size:13px;line-height:1.5}
+a{color:#145a91;overflow-wrap:anywhere}
+footer{margin-top:24px;color:#64748b;font-size:12px}
+</style></head><body><main>
+<h1>Find Anything CWS Has</h1><div class="sub">Sourced fact search – Task 4 demonstration</div>
+<div class="notice"><b>Important:</b> The source listed below is a publicly visible CWS website candidate. Its approval for this ASIP sample has not been confirmed. Therefore, this prototype will not use it to assert facts. Ask the mentor/CWS staff to approve the source before enabling it. No live CWS Drive connection is made.</div>
+<div class="controls"><input id="q" placeholder="Ask a fact or search a topic…"><button onclick="searchFact()">Search</button></div>
+<div id="result" class="result"><b>Ready to search</b><p class="muted">Enter a question. If no approved source supports it, the system returns “I do not know.”</p></div>
+<h3>Source register</h3><div class="result">
+<b>CWS-CAND-001 – CWS Publications page, entry #355</b><br>
+<span class="status">PENDING APPROVAL</span>
+<p class="small">Page date shown: 17 July 2026<br>Original source: <a href="https://cwsindia.org/publication/" target="_blank" rel="noopener">Open CWS Publications page</a><br>Approval: Not confirmed by project staff/mentor.</p>
+</div>
+<footer>Local demonstration only. Before use, replace this candidate register with the exact approved sample documents and verified original links supplied by the team. Do not change approval status without confirmation.</footer>
+</main>
+<script>
+const sources=[{
+ id:"CWS-CAND-001",
+ title:"CWS Publications page – entry #355",
+ date:"17 July 2026",
+ url:"https://cwsindia.org/publication/",
+ approved:false,
+ text:"The CWS Publications page lists entry #355 and shows a page date of 17 July 2026. The visible citation begins: Basu, N., I. Siddiqui, P. B. Patil, and M. L. Allen (2026), Catwalk: Leopards Persist at Moderate Densities While Exhibiting Temporal Segregation From Humans …"
+}];
+function searchFact(){
+ const q=document.getElementById('q').value.trim().toLowerCase();
+ const box=document.getElementById('result');
+ if(!q){box.innerHTML='<b>Please enter a search question.</b>';return;}
+ const matched=sources.filter(s=>s.approved && (s.text.toLowerCase().includes(q)||s.title.toLowerCase().includes(q)));
+ if(!matched.length){
+   box.innerHTML='<b>I do not know.</b><p class="muted">No approved source in the current sample supports an answer to this query. No guess has been generated.</p>';
+   return;
+ }
+ const s=matched[0];
+ box.innerHTML='<div class="answer">'+s.text+'</div><hr><b>Source:</b> '+s.title+
+ '<br><b>Document date:</b> '+s.date+'<br><b>Original link:</b> <a href="'+s.url+'" target="_blank" rel="noopener">Open source</a>';
+}
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')searchFact();});
+</script></body></html>
