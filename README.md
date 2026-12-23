@@ -27,3 +27,4 @@ The previous Task 3 image demo contained fictional records. Those are not actual
 - `CWS_Task4_Sourced_Fact_Search_Report.docx` – activity report
 - `CWS_Task4_Fact_Search_Test_Log.xlsx` – test log and source register
 - `source_register.csv` – candidate source metadata and approval status
+sourced fact search implementation and testing documentation
