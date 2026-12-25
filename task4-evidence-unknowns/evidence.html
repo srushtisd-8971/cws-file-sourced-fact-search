@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evidence and Unknowns</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f5f9;
+  margin: 0;
+  color: #20364b;
+}
+header {
+  background: #193650;
+  color: white;
+  padding: 25px;
+}
+main {
+  max-width: 950px;
+  margin: 25px auto;
+  padding: 15px;
+}
+.notice, .card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  border: 1px solid #d9e0e7;
+}
+.notice {
+  background: #fff7e5;
+  border-left: 5px solid #d6a43c;
+}
+input, button {
+  padding: 13px;
+  border-radius: 7px;
+  font-size: 15px;
+}
+input {
+  width: 68%;
+  border: 1px solid #bbc6d0;
+}
+button {
+  background: #286080;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.card h3 { color: #205879; }
+.status {
+  color: #98631c;
+  font-weight: bold;
+}
+.meta {
+  background: #f1f5f8;
+  padding: 12px;
+  border-radius: 7px;
+  line-height: 1.8;
+}
+.unknown {
+  color: #a12e35;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Evidence-Based Fact Search</h1>
+<p>Verify facts using source documents and recorded evidence.</p>
+</header>
+
+<main>
+
+<div class="notice">
+<strong>Prototype notice:</strong>
+The following are fictional demonstration records.
+They are not approved CWS records. No actual source
+documents or verified links have been supplied.
+</div>
+
+<h2>Search Information</h2>
+
+<input id="search"
+placeholder="Enter a question or keyword...">
+<button onclick="searchFacts()">Search</button>
+
+<div id="results">
+
+<div class="card" data-key="environment forest">
+<h3>Example 1: Forest Programme</h3>
+<p><strong>Fact:</strong> The programme's documented
+activities are not available in the supplied sample.</p>
+<div class="meta">
+<strong>Source document:</strong> Not supplied<br>
+<strong>Document date:</strong> Not supplied<br>
+<strong>Original link:</strong> Not supplied<br>
+<strong>Evidence status:</strong>
+<span class="status">Missing</span>
+</div>
+<p class="unknown">I do not know — evidence is missing.</p>
+</div>
+
+<div class="card" data-key="education wildlife">
+<h3>Example 2: Education Activity</h3>
+<p><strong>Fact:</strong> The exact number of participants
+cannot be verified.</p>
+<div class="meta">
+<strong>Source document:</strong> Not supplied<br>
+<strong>Document date:</strong> Not supplied<br>
+<strong>Original link:</strong> Not supplied<br>
+<strong>Evidence status:</strong>
+<span class="status">Unclear</span>
+</div>
+<p class="unknown">I do not know — the source does not support this fact.</p>
+</div>
+
+<div class="card" data-key="community nature">
+<h3>Example 3: Community Programme</h3>
+<p><strong>Fact:</strong> Programme completion details
+are not available for verification.</p>
+<div class="meta">
+<strong>Source document:</strong> Not supplied<br>
+<strong>Document date:</strong> Not supplied<br>
+<strong>Original link:</strong> Not supplied<br>
+<strong>Evidence status:</strong>
+<span class="status">Missing</span>
+</div>
+<p class="unknown">I do not know — required evidence is unavailable.</p>
+</div>
+
+</div>
+
+</main>
+
+<script>
+function searchFacts() {
+  let query = document.getElementById("search")
+    .value.toLowerCase().trim();
+
+  let cards = document.querySelectorAll(".card");
+  let found = false;
+
+  cards.forEach(card => {
+    let match = card.dataset.key.includes(query);
+    card.style.display = match || query === "" ? "block" : "none";
+    if (match && query !== "") found = true;
+  });
+
+  if (!found && query !== "") {
+    document.getElementById("results").innerHTML =
+      '<div class="card"><p class="unknown">' +
+      'I do not know. No supporting evidence was found ' +
+      'for this query.</p></div>';
+  } else if (query === "") {
+    location.reload();
+  }
+}
+</script>
+
+</body>
+</html>
